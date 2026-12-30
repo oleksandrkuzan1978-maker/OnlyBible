@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PyCharm
+/.idea/
+
+# Virtual environment
+/.venv/
+
+# Environment variables
+/.env
+/.env.*
+!/.env.example
+
+# Local SQLite database
+/db.sqlite3
+/db.sqlite3-journal
