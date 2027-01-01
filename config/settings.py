@@ -60,7 +60,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / "templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -128,4 +128,7 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Custom user model
-AUTH_USER_MODEL = 'users.User'
+AUTH_USER_MODEL = 'users.User' # Используемая модель пользователя
+LOGIN_URL = 'users:login' # Страница, на которую направляются неавторизованные посетители защищённых страниц
+LOGIN_REDIRECT_URL = 'users:profile' # Страница по умолчанию после успешного входа
+LOGOUT_REDIRECT_URL = 'users:login' # Страница после выхода

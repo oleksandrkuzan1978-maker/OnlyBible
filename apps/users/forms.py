@@ -1,3 +1,4 @@
+from django import forms
 from django.contrib.auth.forms import UserCreationForm, UserChangeForm
 from django.utils.translation import gettext_lazy as _
 
@@ -31,3 +32,11 @@ class OnlyBibleUserChangeForm(UserChangeForm):
 
     def clean_email(self):
         return self.cleaned_data['email'].strip().lower()
+
+
+class ProfileForm(forms.ModelForm):
+    """Form for editing the user's personal profile."""
+    class Meta:
+        model = User
+        fields = ('username',)
+        labels = {'username': _("Your name")}

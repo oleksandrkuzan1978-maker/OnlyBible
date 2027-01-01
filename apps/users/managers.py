@@ -20,7 +20,6 @@ class UserManager(BaseUserManager):
             raise ValueError(_("Users must have a username."))
 
         extra_fields["username"] = username
-
         email = self.normalize_email(email).lower()
         extra_fields.setdefault("is_staff", False)
         extra_fields.setdefault("is_superuser", False)

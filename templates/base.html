@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}OnlyBible{% endblock %}</title>
+</head>
+<body>
+
+    <header>
+        <h1>OnlyBible</h1>
+
+        <nav>
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'users:profile' %}">
+                    My profile
+                </a>
+
+                <form method="post"
+                      action="{% url 'users:logout' %}"
+                      style="display: inline;">
+
+                    {% csrf_token %}
+
+                    <button type="submit">Log out</button>
+
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'users:register' %}">
+                    Register
+                </a>
+
+                <a href="{% url 'users:login' %}">
+                    Log in
+                </a>
+
+            {% endif %}
+        </nav>
+
+    </header>
+
+    <hr>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <hr>
+
+    <footer>
+        OnlyBible
+    </footer>
+
+</body>
+</html>

@@ -1,7 +1,7 @@
 import pytest
 
 from django.contrib.auth import authenticate, get_user_model
-# from .managers.UserManager import create_user
+
 
 User = get_user_model()
 
